@@ -168,3 +168,18 @@ cd Python-3.8.0
 make -j 8
 sudo make altinstall
 ```
+
+## Fix Git Tag
+```
+# Delete the local tag
+git tag -d <TAG>
+
+# Recreate the tag pointing to the correct commit
+git tag <TAG> <correct-commit-hash>
+
+# Delete the remote tag
+git push --delete origin <TAG>
+
+# Push the corrected tag
+git push origin <TAG>
+```
