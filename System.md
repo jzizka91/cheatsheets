@@ -183,3 +183,38 @@ git push --delete origin <TAG>
 # Push the corrected tag
 git push origin <TAG>
 ```
+
+## Securly remove files by multiple re-writing them
+```
+# All files within a directory - 10x re-write
+sudo find <path-to-folder> -type f -exec shred -u -z -n 10 {} \;
+
+# A specific file - 10x re-write
+shred -u -z -n 10 <path-to-file>
+```
+
+## AWX-CLI commands
+
+```
+# Login to get AWX token
+awx login \
+  --conf.host https://localhost \
+  --conf.username 'USERNAME' \
+  --conf.password 'PASSWORD' \
+  --conf.insecure
+
+# Get AWX template Name and ID
+awx job_templates get $1 \
+  --conf.host https://localhost \
+  --conf.token 'TOKEN' \
+  --conf.insecure \
+  -f json | grep -E '"name"|custom_virtualenv'
+
+
+# Patch AWX template to use a modern venv
+awx job_templates modify $1 \
+  --conf.host https://localhost \
+  --conf.token 'TOKEN' \
+  --conf.insecure \
+  --custom_virtualenv /var/lib/awx/venv/modern/
+```
